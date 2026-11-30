@@ -13,12 +13,14 @@
     </div>
     <div>
         <%= form.label :priority %>
-        <%= form.select :priority, Bug::PRIORITY %>
+        <%= form.select :priority, Bug.priority_options %>
     </div>
+    <!--
     <div>
         <%= form.label :status %>
-        <%= form.select :status, Bug::STATUS %>
+        <%= form.select :status, Bug.status_options %>
     </div>
+    -->
     <%= form.submit "Save Bug" %>
     <%= link_to "Cancel", bug.persisted? ? project_bug_path(project, bug) : project_path(project) %>
 <% end %>
