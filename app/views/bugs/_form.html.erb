@@ -1,4 +1,14 @@
-<%= form_with model: [@project, @bug] do |form| %>
+<%= form_with model: [project, bug] do |form| %>
+<% if bug.errors.any? %>
+    <div class="error-messages">
+        <h3><%= pluralize(bug.errors.count, "error") %> prevented this bug from being saved:</h3>
+        <ul>
+            <% bug.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+            <% end %>
+        </ul>
+    </div>
+<% end %>
     <div>
         <%= form.label :title %>
         <%= form.text_field :title %>
