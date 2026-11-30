@@ -1,9 +1,10 @@
 class BugsController < ApplicationController
   before_action :set_project
+  before_action :set_bug, only: %i[show edit]
 
   def index
   end
-
+  
   def show
     @bug = @project.bugs.find(params[:id])
   end
@@ -22,10 +23,17 @@ class BugsController < ApplicationController
     end
   end
 
+  def edit
+  end
+
   private
 
   def set_project
     @project = Project.find(params[:project_id])
+  end
+
+  def set_bug
+    @bug = @project.bugs.find(params[:id])
   end
 
   def bug_params
