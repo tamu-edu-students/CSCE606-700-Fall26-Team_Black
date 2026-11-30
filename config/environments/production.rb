@@ -92,7 +92,7 @@ Rails.application.configure do
     address:              'smtp.sendgrid.net',
     port:                 587,
     domain:               'ra1d-c0f2cca20852.herokuapp.com',
-    user_name:            'apikey'
+    user_name:            'apikey',
     password:             ENV['SENDGRID_API_KEY'], # Set this in Heroku config
     authentication:       'plain',
     enable_starttls_auto: true
