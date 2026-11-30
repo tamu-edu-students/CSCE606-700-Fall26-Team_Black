@@ -1,0 +1,27 @@
+<%= form_with model: [@project, @bug] do |form| %>
+    <% @bug.errors.full_messages.each do |message| %>
+    <div><%= message %></div>
+    <% end %>
+    <div>
+        <%= form.label :title %>
+        <%= form.text_field :title %>
+    </div>
+    <div>
+        <%= form.label :description %>
+        <%= form.text_field :description %>
+    </div>
+    <div>
+        <%= form.label :replication %>
+        <%= form.text_field :replication %>
+    </div>
+    <div>
+        <%= form.label :priority %>
+        <%= form.select :priority, Bug::PRIORITY %>
+    </div>
+    <div>
+        <%= form.label :status %>
+        <%= form.select :status, Bug::STATUS %>
+    </div>
+    <%= form.submit "Save Bug" %>
+    <%= link_to "Cancel", bug.persisted? ? project_bug_path(project, bug) : project_path(project) %>
+<% end %>
