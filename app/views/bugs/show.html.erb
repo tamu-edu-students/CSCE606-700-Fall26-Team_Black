@@ -1,3 +1,12 @@
 <h1><%= @bug.title %></h1>
-
+<div>
+    <h2><%= @bug.status.capitalize %></h2>
+    <h3><%= @bug.priority.capitalize %></h3>
+</div>
+<div>
+    <h3><%= @bug.description %></h3>
+    <hr>
+    <h4>Replication steps</h4>
+    <p><%= @bug.replication %></p>
+</div>
 <%= link_to "Back", @bug.project %>
