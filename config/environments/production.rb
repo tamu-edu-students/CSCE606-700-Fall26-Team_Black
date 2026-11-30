@@ -87,17 +87,17 @@ Rails.application.configure do
   # 4. Update 'your-app.herokuapp.com' to match the app's actual Heroku domain.
   # Note: the 'starter' plan should be free for us.
   # ===========================================================
-  # config.action_mailer.delivery_method = :smtp
-  # config.action_mailer.smtp_settings = {
-  #   address:              'smtp.sendgrid.net',
-  #   port:                 587,
-  #   domain:               'your-app.herokuapp.com',
-  #   user_name:            ENV['SENDGRID_USERNAME'], # Set this in Heroku config
-  #   password:             ENV['SENDGRID_PASSWORD'], # Set this in Heroku config
-  #   authentication:       'plain',
-  #   enable_starttls_auto: true
-  # }
-  # config.action_mailer.default_url_options = { host: 'your-app.herokuapp.com' }
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.smtp_settings = {
+    address:              'smtp.sendgrid.net',
+    port:                 587,
+    domain:               'ra1d-c0f2cca20852.herokuapp.com',
+    user_name:            'apikey'
+    password:             ENV['SENDGRID_API_KEY'], # Set this in Heroku config
+    authentication:       'plain',
+    enable_starttls_auto: true
+  }
+  config.action_mailer.default_url_options = { host: 'ra1d-c0f2cca20852.herokuapp.com' }
   # ==============================================================
 
 
