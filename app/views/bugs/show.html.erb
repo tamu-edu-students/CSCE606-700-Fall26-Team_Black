@@ -1,7 +1,7 @@
 <h1><%= @bug.title %></h1>
 <div class="flex-container">
-    <span class="badge status-<%= @bug.status %>"><%= @bug.status.humanize %></span>
-    <span class="badge priority-<%= @bug.priority %>"><%= @bug.priority.capitalize %></span>
+    <%= status_badge(bug) %>
+    <%= priority_badge(@bug) %>
 </div>
 <div>
     <h2><%= @bug.description %></h3>
