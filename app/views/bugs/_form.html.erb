@@ -11,20 +11,23 @@
 <% end %>
     <div>
         <%= form.label :title %>
-        <%= form.text_field :title %>
+        <br>
+        <%= form.text_area :title, rows: 1, placeholder: "Bug title...", required: true %>
     </div>
     <div>
         <%= form.label :description %>
-        <%= form.text_field :description %>
+        <br>
+        <%= form.text_area :description, rows: 4, placeholder: "Type your description here...", required: true %>
     </div>
     <div>
         <%= form.label :replication %>
-        <%= form.text_field :replication %>
+        <br>
+        <%= form.text_area :replication, rows: 8, placeholder: "Steps to reproduce here...", required: true %>
     </div>
     <div>
         <%= form.label :priority %>
         <%= form.select :priority, Bug.priority_options %>
     </div>
-    <%= form.submit "Save Bug" %>
-    <%= link_to "Cancel", bug.persisted? ? project_bug_path(project, bug) : project_path(project) %>
+    <%= form.submit "Save Bug", class: 'btn'%>
+    <%= link_to "Cancel", bug.persisted? ? project_bug_path(project, bug) : project_path(project), class: 'btn-destroy' %>
 <% end %>
