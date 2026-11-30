@@ -29,6 +29,6 @@ class BugsController < ApplicationController
   end
 
   def bug_params
-    params.require(:bug).permit(:title)
+    params.require(:bug).permit(:title, :description, :replication, :priority, :status)
   end
 end
