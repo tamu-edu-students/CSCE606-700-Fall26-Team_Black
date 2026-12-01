@@ -6,9 +6,9 @@ class CommentsController < ApplicationController
     @comment.user = current_user
 
     if @comment.save
-      redirect_to @bug, notice: 'Comment added.'
+      redirect_to [@bug.project, @bug], notice: 'Comment added.'
     else
-      redirect_to @bug, alert: 'Could not save comment.'
+      redirect_to [@bug.project, @bug], alert: 'Could not save comment.'
     end
   end
 

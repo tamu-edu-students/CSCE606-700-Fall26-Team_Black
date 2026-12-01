@@ -21,7 +21,7 @@
 
 <%= form_with(model: [ @bug, Comment.new ], local: true) do |f| %>
   <div class="field">
-    <%= f.label :body, "Add a comment" %>
+    <%= f.label :comment, "Add a comment" %>
     <%= f.text_area :comment %>
   </div>
   <%= f.submit "Post Comment" %>

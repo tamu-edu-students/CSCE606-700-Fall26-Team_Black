@@ -12,6 +12,7 @@ Rails.application.routes.draw do
       root to: "devise/sessions#new", as: :unauthenticated_root
     end
   end
+  
   resources :projects do
     resources :memberships, only: [ :create, :update, :destroy ]
     resources :bugs
