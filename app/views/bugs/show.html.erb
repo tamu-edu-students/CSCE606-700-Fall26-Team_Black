@@ -10,4 +10,20 @@
     <p><%= @bug.replication %></p>
 </div>
 <%= link_to "Edit", edit_project_bug_path(@project, @bug), class: "btn" %>
+<section id="comments">
+  <h2>Comments (<%= @comments.size %>)</h2>
+  <% if @comments.any? %>
+    <%= render partial: "comments/comment", collection: @comments %>
+  <% else %>
+    <p>No comments yet.</p>
+  <% end %>
+</section>
+
+<%= form_with(model: [ @bug, Comment.new ], local: true) do |f| %>
+  <div class="field">
+    <%= f.label :body, "Add a comment" %>
+    <%= f.text_area :comment %>
+  </div>
+  <%= f.submit "Post Comment" %>
+<% end %>
 <%= link_to "Back", @bug.project , class: "btn-destroy"%>

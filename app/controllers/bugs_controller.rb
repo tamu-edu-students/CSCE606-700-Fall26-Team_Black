@@ -6,6 +6,7 @@ class BugsController < ApplicationController
   end
   def show
     @bug = @project.bugs.find(params[:id])
+    @comments = @bug.comments.includes(:user).order(created_at: :asc)
   end
   def new
     @bug = @project.bugs.build
