@@ -43,7 +43,7 @@
     <%= link_to "New bug", new_project_bug_path(@project) %>
     <% @project.bugs.each do |bug| %>
     <div>
-        <h3><%= link_to bug.title, project_bug_path(@project, bug) %></h3>
+        <h3><%= link_to bug.title, project_bug_path(@project, bug), class: "link" %></h3>
         <div class="flex-container">
             <div>Status: <%= status_badge(bug) %></div>
             <div>Priority: <%= priority_badge(bug) %></div>

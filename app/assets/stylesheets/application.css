@@ -11,8 +11,14 @@
  :root {
     color-scheme: light dark;
 
-    --accent-color: light-dark(#500000, #A24857);
-    --destructive-color:grey;
+    --primary: light-dark(#000, #FFF);
+    --accent: light-dark(#500000, #A24857);
+    --destructive:grey;
+
+    --good: light-dark(#006400, #32CD32);
+    --ok: light-dark(#FF8C00, #FF8C00);
+    --bad: light-dark(#8B0000, #DC143C);
+    --fubar: light-dark(#8B008B, #FF00FF);
 }
 
 body {
@@ -34,31 +40,41 @@ textarea {
 .btn {
   font: inherit;
   color: #fff;
-  background-color: var(--accent-color);
-  border: 1px solid var(--accent-color);
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
   border-radius: 5px;
   padding: 0.5rem; 
   text-decoration: none;
   cursor: pointer;
 }
 .btn:hover {
-  background-color: color-mix(in srgb, var(--accent-color) 80%, black);
+  background-color: color-mix(in srgb, var(--accent) 80%, black);
   color: #fff;
 }
 
 .btn-destroy {
   font: inherit;
   color: #fff;
-  background-color: var(--destructive-color);
-  border: 1px solid var(--destructive-color);
+  background-color: var(--destructive);
+  border: 1px solid var(--destructive);
   border-radius: 5px;
   padding: 0.5rem; 
   text-decoration: none;
   cursor: pointer;
 }
 .btn-destroy:hover {
-  background-color: color-mix(in srgb, var(--destructive-color) 80%, black);
+  background-color: color-mix(in srgb, var(--destructive) 80%, black);
   color: white;
+}
+
+.link {
+  font: inherit;
+  color: var(--primary);
+  text-decoration: none;
+}
+.link:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 .badge {
@@ -73,41 +89,41 @@ textarea {
 }
 
 .priority-low { 
-  background: rgb(0 255 0 / 20%);
-  color: darkgreen;
-  border: 1px solid darkgreen;
+  background: rgb(from var(--good) r g b / 0.2);
+  color: var(--good);
+  border: 1px solid var(--good);
 }
 
 .priority-medium { 
-  background: rgb(255 128 0 / 20%);
-  color: darkorange;
-  border: 1px solid darkorange;
+  background: rgb(from var(--ok) r g b / 0.2);
+  color: var(--ok);
+  border: 1px solid var(--ok);
 }
 
 .priority-high { 
-  background: rgb(255 0 0 / 20%);
-  color: darkred;
-  border: 1px solid darkred; 
+  background: rgb(from var(--bad) r g b / 0.2);
+  color: var(--bad);
+  border: 1px solid var(--bad); 
 }
 
 .priority-urgent { 
-  background: rgba(230, 0, 255, 0.2);
-  color: purple;
-  border: 1px solid purple; 
+  background: rgb(from var(--fubar) r g b / 0.2);
+  color: var(--fubar);
+  border: 1px solid var(--fubar); 
 }
 
 .status-open {
-  background: rgb(0 255 0 / 20%);
-  color: darkgreen;
-  border: 1px solid darkgreen;
+  background: rgb(from var(--good) r g b / 0.2);
+  color: var(--good);
+  border: 1px solid var(--good);
 }
 .status-in_progress {
-  background: rgb(255 128 0 / 20%);
-  color: darkorange;
-  border: 1px solid darkorange;
+  background: rgb(from var(--ok) r g b / 0.2);
+  color: var(--ok);
+  border: 1px solid var(--ok);
 }
 .status-closed {
-  background: rgb(255 0 0 / 20%);
-  color: darkred;
-  border: 1px solid darkred; 
+  background: rgb(from var(--bad) r g b / 0.2);
+  color: var(--bad);
+  border: 1px solid var(--bad); 
 }
