@@ -8,7 +8,104 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+ :root {
+    --accent-color:#500000;
+    --destructive-color:grey;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+}
+
+textarea {
+  width: 100%;
+  resize: none;
+  font: inherit;
+  box-sizing: border-box;
+}
+
 .flex-container {
   display: flex;
   gap: 10px; /* Controls the spacing between the items */
+}
+
+.btn {
+  font: inherit;
+  color: #fff;
+  background-color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 5px;
+  padding: 0.5rem; 
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover {
+  background-color: color-mix(in srgb, var(--accent-color) 80%, black);
+  color: #fff;
+}
+
+.btn-destroy {
+  font: inherit;
+  color: #fff;
+  background-color: var(--destructive-color);
+  border: 1px solid var(--destructive-color);
+  border-radius: 5px;
+  padding: 0.5rem; 
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-destroy:hover {
+  background-color: color-mix(in srgb, var(--destructive-color) 80%, black);
+  color: white;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  height: fit-content;
+  font-size: 0.8rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 9999px;
+}
+
+.priority-low { 
+  background: rgb(0 255 0 / 20%);
+  color: darkgreen;
+  border: 1px solid darkgreen;
+}
+
+.priority-medium { 
+  background: rgb(255 128 0 / 20%);
+  color: darkorange;
+  border: 1px solid darkorange;
+}
+
+.priority-high { 
+  background: rgb(255 0 0 / 20%);
+  color: darkred;
+  border: 1px solid darkred; 
+}
+
+.priority-urgent { 
+  background: rgba(230, 0, 255, 0.2);
+  color: purple;
+  border: 1px solid purple; 
+}
+
+.status-open {
+  background: rgb(0 255 0 / 20%);
+  color: darkgreen;
+  border: 1px solid darkgreen;
+}
+.status-in_progress {
+  background: rgb(255 128 0 / 20%);
+  color: darkorange;
+  border: 1px solid darkorange;
+}
+.status-closed {
+  background: rgb(255 0 0 / 20%);
+  color: darkred;
+  border: 1px solid darkred; 
 }

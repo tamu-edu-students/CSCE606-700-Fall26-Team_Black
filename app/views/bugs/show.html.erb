@@ -1,13 +1,13 @@
 <h1><%= @bug.title %></h1>
-<div>
-    <h2><%= @bug.status.capitalize %></h2>
-    <h3><%= @bug.priority.capitalize %></h3>
+<div class="flex-container">
+    <%= status_badge(@bug) %>
+    <%= priority_badge(@bug) %>
 </div>
 <div>
-    <h3><%= @bug.description %></h3>
+    <h2><%= @bug.description %></h3>
     <hr>
-    <h4>Replication steps</h4>
+    <h3>Replication steps</h4>
     <p><%= @bug.replication %></p>
 </div>
-<%= link_to "Edit", edit_project_bug_path(@project, @bug) %>
-<%= link_to "Back", @bug.project %>
+<%= link_to "Edit", edit_project_bug_path(@project, @bug), class: "btn" %>
+<%= link_to "Back", @bug.project , class: "btn-destroy"%>

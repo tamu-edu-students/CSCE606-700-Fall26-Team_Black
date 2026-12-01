@@ -45,8 +45,8 @@
     <div>
         <h3><%= link_to bug.title, project_bug_path(@project, bug) %></h3>
         <div class="flex-container">
-            <div>Status: <%= bug.status.presence || "unknown" %></div>
-            <div>Priority: <%= bug.priority.presence || "none" %></div>
+            <div>Status: <%= status_badge(bug) %></div>
+            <div>Priority: <%= priority_badge(bug) %></div>
         </div>
         <div>submitted by <%= bug.user.name %> <%= distance_of_time_in_words(bug.created_at, Time.now) %> ago</div>
     </div>

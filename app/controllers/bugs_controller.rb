@@ -1,6 +1,6 @@
 class BugsController < ApplicationController
   before_action :set_project
-  before_action :set_bug, only: %i[show edit]
+  before_action :set_bug, only: %i[show edit update]
 
   def index
   end
@@ -17,13 +17,21 @@ class BugsController < ApplicationController
     @bug = @project.bugs.build(bug_params)
     @bug.user = current_user
     if @bug.save
-      redirect_to @project, notice: "Bug added to project."
+      redirect_to project_bug_path(@project, @bug), notice: "Bug created."
     else
-      render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_entity
     end
   end
 
   def edit
+  end
+
+  def update
+    if @bug.update(bug_params)
+      redirect_to project_bug_path(@project, @bug), notice: "Bug updated."
+    else
+        render :new, status: :unprocessable_entity
+    end
   end
 
   private
@@ -37,6 +45,6 @@ class BugsController < ApplicationController
   end
 
   def bug_params
-    params.require(:bug).permit(:title, :description, :replication, :priority, :status)
+    params.expect(bug: [:title, :description, :replication, :priority, :status])
   end
 end

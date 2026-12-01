@@ -45,7 +45,7 @@ new_bugs = [
       description: 'I cant login!',
       replication: 'Steps on how to replicate',
       priority: 'high',
-      status: 'inprogress' },
+      status: 'in_progress' },
     { title: 'Cant submit a bug',
       description: 'I need to submit a bug',
       replication: 'Steps on how to replicate',

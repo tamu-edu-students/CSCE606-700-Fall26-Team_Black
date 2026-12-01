@@ -1,27 +1,33 @@
-<%= form_with model: [@project, @bug] do |form| %>
-    <% @bug.errors.full_messages.each do |message| %>
-    <div><%= message %></div>
-    <% end %>
+<%= form_with model: [project, bug] do |form| %>
+<% if bug.errors.any? %>
+    <div class="error-messages">
+        <h3><%= pluralize(bug.errors.count, "error") %> prevented this bug from being saved:</h3>
+        <ul>
+            <% bug.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+            <% end %>
+        </ul>
+    </div>
+<% end %>
     <div>
         <%= form.label :title %>
-        <%= form.text_field :title %>
+        <br>
+        <%= form.text_area :title, rows: 1, placeholder: "Bug title...", required: true %>
     </div>
     <div>
         <%= form.label :description %>
-        <%= form.text_field :description %>
+        <br>
+        <%= form.text_area :description, rows: 4, placeholder: "Type your description here...", required: true %>
     </div>
     <div>
         <%= form.label :replication %>
-        <%= form.text_field :replication %>
+        <br>
+        <%= form.text_area :replication, rows: 8, placeholder: "Steps to reproduce here...", required: true %>
     </div>
     <div>
         <%= form.label :priority %>
-        <%= form.select :priority, Bug::PRIORITY %>
+        <%= form.select :priority, Bug.priority_options %>
     </div>
-    <div>
-        <%= form.label :status %>
-        <%= form.select :status, Bug::STATUS %>
-    </div>
-    <%= form.submit "Save Bug" %>
-    <%= link_to "Cancel", bug.persisted? ? project_bug_path(project, bug) : project_path(project) %>
+    <%= form.submit "Save Bug", class: 'btn'%>
+    <%= link_to "Cancel", bug.persisted? ? project_bug_path(project, bug) : project_path(project), class: 'btn-destroy' %>
 <% end %>
