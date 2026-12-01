@@ -12,6 +12,7 @@
     color-scheme: light dark;
 
     --primary: light-dark(#000, #FFF);
+    --secondary: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.55));
     --accent: light-dark(#500000, #A24857);
     --destructive:grey;
 
@@ -34,7 +35,14 @@ textarea {
 
 .flex-container {
   display: flex;
-  gap: 10px; /* Controls the spacing between the items */
+  gap: 10px;
+}
+
+.space-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 }
 
 .btn {
@@ -86,6 +94,8 @@ textarea {
   font-size: 0.8rem;
   padding: 0.1rem 0.6rem;
   border-radius: 9999px;
+  color: var(--secondary);
+  border: 1px solid var(--secondary);
 }
 
 .priority-low { 
