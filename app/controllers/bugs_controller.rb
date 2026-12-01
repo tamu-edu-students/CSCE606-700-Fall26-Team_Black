@@ -4,15 +4,12 @@ class BugsController < ApplicationController
 
   def index
   end
-  
   def show
     @bug = @project.bugs.find(params[:id])
   end
-
   def new
     @bug = @project.bugs.build
   end
-
   def create
     @bug = @project.bugs.build(bug_params)
     @bug.user = current_user
@@ -22,10 +19,8 @@ class BugsController < ApplicationController
         render :new, status: :unprocessable_entity
     end
   end
-
   def edit
   end
-
   def update
     if @bug.update(bug_params)
       redirect_to project_bug_path(@project, @bug), notice: "Bug updated."
@@ -45,6 +40,6 @@ class BugsController < ApplicationController
   end
 
   def bug_params
-    params.expect(bug: [:title, :description, :replication, :priority, :status])
+    params.expect(bug: [ :title, :description, :replication, :priority, :status ])
   end
 end
