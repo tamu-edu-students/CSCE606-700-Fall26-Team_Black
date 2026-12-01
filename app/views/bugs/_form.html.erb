@@ -1,0 +1,33 @@
+<%= form_with model: [project, bug] do |form| %>
+<% if bug.errors.any? %>
+    <div class="error-messages">
+        <h3><%= pluralize(bug.errors.count, "error") %> prevented this bug from being saved:</h3>
+        <ul>
+            <% bug.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+            <% end %>
+        </ul>
+    </div>
+<% end %>
+    <div>
+        <%= form.label :title %>
+        <br>
+        <%= form.text_area :title, rows: 1, placeholder: "Bug title...", required: true %>
+    </div>
+    <div>
+        <%= form.label :description %>
+        <br>
+        <%= form.text_area :description, rows: 4, placeholder: "Type your description here...", required: true %>
+    </div>
+    <div>
+        <%= form.label :replication %>
+        <br>
+        <%= form.text_area :replication, rows: 8, placeholder: "Steps to reproduce here...", required: true %>
+    </div>
+    <div>
+        <%= form.label :priority %>
+        <%= form.select :priority, Bug.priority_options %>
+    </div>
+    <%= form.submit "Save Bug", class: 'btn'%>
+    <%= link_to "Cancel", bug.persisted? ? project_bug_path(project, bug) : project_path(project), class: 'btn-destroy' %>
+<% end %>

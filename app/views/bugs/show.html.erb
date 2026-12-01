@@ -1,5 +1,15 @@
-<h1> <%= @bug.title %> </h1>
-
+<h1><%= @bug.title %></h1>
+<div class="flex-container">
+    <%= status_badge(@bug) %>
+    <%= priority_badge(@bug) %>
+</div>
+<div>
+    <h2><%= @bug.description %></h3>
+    <hr>
+    <h3>Replication steps</h4>
+    <p><%= @bug.replication %></p>
+</div>
+<%= link_to "Edit", edit_project_bug_path(@project, @bug), class: "btn" %>
 <section id="comments">
   <h2>Comments (<%= @comments.size %>)</h2>
   <% if @comments.any? %>
@@ -16,5 +26,4 @@
   </div>
   <%= f.submit "Post Comment" %>
 <% end %>
-
-<%= link_to "Back", @bug.project %>
+<%= link_to "Back", @bug.project , class: "btn-destroy"%>
