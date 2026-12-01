@@ -9,7 +9,9 @@
  * Consider organizing styles into separate files for maintainability.
  */
  :root {
-    --accent-color:#500000;
+    color-scheme: light dark;
+
+    --accent-color: light-dark(#500000, #A24857);
     --destructive-color:grey;
 }
 
