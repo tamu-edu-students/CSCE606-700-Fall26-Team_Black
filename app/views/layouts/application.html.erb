@@ -20,12 +20,12 @@
   </head>
 
   <body>
-  <!-- =========================
+    <!-- =========================
          START NAVBAR WITH USER ICON 
          Place ABOVE yield so it appears on all pages 
          ========================= -->
-    <nav>
-      <% if user_signed_in? %>
+    <% if user_signed_in? %>
+      <nav>
         <details>
           <summary>
             <span>👤</span>
@@ -39,8 +39,8 @@
             </div>
           </div>
         </details>
-      <% end %>
-    </nav>
+      </nav>
+    <% end %>
     <!-- =========================
          END NAVBAR 
          ========================= -->
