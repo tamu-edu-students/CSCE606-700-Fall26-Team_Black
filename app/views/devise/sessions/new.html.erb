@@ -1,3 +1,7 @@
+<div class="banner">
+  <h1>R@1D</h1>
+</div>
+
 <div class="two_col_container">
   <div class="left_col">
     <div class="log_in">
@@ -73,13 +77,18 @@
 <% end %>
 
 <style>
+  div.banner {
+    text-align: center;
+    color: red;
+  }
+
   div.two_col_container {
-    height: 97vh;
+    height: 86vh;
     display: grid;
     grid-template-columns: 1fr 1fr;
     justify-items: center;
     align-items: center;
-    border: 1px solid black;
+    border: 1px solid var(--primary);
   }
 
   div.left_col {
@@ -87,11 +96,11 @@
     height: 100%;
     justify-items: center;
     align-content: center;
-    border-right: 2px solid black;
+    border-right: 2px solid var(--primary);
   }
 
   div.log_in {
-    border: 1px solid black;
+    border: 1px solid var(--primary);
     padding: 0 25px;
     padding-bottom: 25px;
   }
@@ -107,7 +116,7 @@
     transform: translateX(-50%);
     z-index: 9999;
     background-color: white;
-    border: 2px solid black;
+    border: 2px solid var(--primary);
     border-radius: 5px;
     padding: 0 10px;
   }
@@ -120,7 +129,7 @@
   }
 
   div.sign_up {
-    border: 1px solid black;
+    border: 1px solid var(--primary);
     padding: 0 25px;
     padding-bottom: 25px;
   }
