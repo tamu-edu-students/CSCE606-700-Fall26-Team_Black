@@ -1,21 +1,42 @@
 <%# locals: (projects:) %>
 
-<div id="projects">
-    <h2>Projects</h2>
+<h2>Projects</h2>
+
+<div id="projects" class="projects">
     <% projects.each do |project| %>
-    <hr>
-    <div>
-        <h3><%= link_to project.name, project %></h3>
-        <div><%= project.owner.name %></div>
-        <div class="flex-container">
-            <div><%= project.bugs.count %> bugs.</div>
-            <div>Updated <%= distance_of_time_in_words(project.updated_at, Time.now) %> ago</div>
+        <div class="card">
+            <h3><%= link_to project.name, project %></h3>
+            <div><%= project.owner.name %></div>
+            <div class="flex-container">
+                <div><%= project.bugs.count %> bugs.</div>
+                <div>Updated <%= distance_of_time_in_words(project.updated_at, Time.now) %> ago</div>
+            </div>
         </div>
-    </div>
     <% end %>
+
     <% if projects.empty? %>
-    <hr>
-    <div>No projects yet.</div>
+        <div>No projects yet.</div>
     <% end %>
-    <hr>
 </div>
+
+<style>
+    h2 {
+        text-align: center;
+    }
+
+    div.projects {
+        width: 98vw;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, 24%);
+        gap: 16px;
+        justify-content: center;
+        justify-items: center;
+    }
+
+    div.card {
+        width: 100%;
+        justify-items: center;
+        border: 1px solid var(--primary);
+        padding-bottom: 20px;
+    }
+</style>
