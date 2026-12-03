@@ -1,4 +1,5 @@
 class BugsController < ApplicationController
+  before_action :authenticate_user!
   before_action :set_project
   before_action :set_bug, only: %i[show edit update]
 
@@ -21,12 +22,37 @@ class BugsController < ApplicationController
     end
   end
   def edit
+    raise ActiveRecord::RecordNotFound unless @bug.editable_by?(current_user)
   end
   def update
-    if @bug.update(bug_params)
-      redirect_to project_bug_path(@project, @bug), notice: "Bug updated."
+    attributes = bug_params
+    status_requested = attributes.key?(:status) && attributes[:status] != @bug.status
+    field_attributes = attributes.slice(:title, :description, :replication, :priority)
+    field_requested = field_attributes.keys.any?
+
+    unless @bug.editable_by?(current_user)
+      field_attributes.each_key { |field| attributes.delete(field) }
+      alert = "You don't have permission to edit this bug." if field_requested
+    end
+
+    if status_requested && @bug.closed?
+      attributes.delete(:status)
+      alert = "A closed bug's status can't be changed."
+    elsif status_requested && !@bug.status_change_allowed_by?(current_user)
+      attributes.delete(:status)
+      alert = "You don't have permission to change this bug's status."
+    end
+
+    if @bug.update(attributes)
+      if status_requested
+        redirect_to project_bug_path(@project, @bug), alert: alert, notice: "Status changed."
+      elsif attributes.key?(:priority)
+        redirect_to project_bug_path(@project, @bug), notice: "Priority changed."
+      else
+        redirect_to project_bug_path(@project, @bug), alert: alert, notice: "Bug updated."
+      end
     else
-        render :new, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
