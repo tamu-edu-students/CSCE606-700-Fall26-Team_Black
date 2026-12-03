@@ -10,5 +10,4 @@ module BugsHelper
     def plain_priority_bage(bug)
         tag.span bug.priority.humanize, class: "badge"
     end
-
 end
