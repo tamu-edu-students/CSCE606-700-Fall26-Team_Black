@@ -11,5 +11,21 @@ require 'rails_helper'
 #   end
 # end
 RSpec.describe BugsHelper, type: :helper do
-  pending "add some examples to (or delete) #{__FILE__}"
+  describe "#priority_badge" do
+    it "renders the humanized priority and its CSS class" do
+      result = helper.priority_badge(build(:bug, priority: "urgent"))
+
+      expect(result).to include("Urgent")
+      expect(result).to include("badge priority-urgent")
+    end
+  end
+
+  describe "#status_badge" do
+    it "renders the humanized status and its CSS class" do
+      result = helper.status_badge(build(:bug, status: "in_progress"))
+
+      expect(result).to include("In progress")
+      expect(result).to include("badge status-in_progress")
+    end
+  end
 end

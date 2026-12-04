@@ -10,7 +10,7 @@ class Bug < ApplicationRecord
     attribute :status, default: "open"
 
     PRIORITY = %w[low medium high urgent].freeze
-    STATUS =%w[open in_progress closed].freeze
+    STATUS = %w[open in_progress closed].freeze
     validates :status, inclusion: { in: STATUS }
 
     def self.priority_options
@@ -18,7 +18,7 @@ class Bug < ApplicationRecord
     end
 
     def self.status_options
-        STATUS.map { |s| [ s.capitalize, s ] }
+        STATUS.map { |s| [ s.humanize, s ] }
     end
 
     def status_change_allowed_by?(user)

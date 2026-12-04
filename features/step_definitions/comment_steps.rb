@@ -3,7 +3,7 @@ Given("a bug titled {string} exists") do |title|
 end
 
 When("I view the bug") do
-  visit bug_path(@bug)
+  visit project_bug_path(@bug.project, @bug)
 end
 
 When("I post a comment {string}") do |comment|

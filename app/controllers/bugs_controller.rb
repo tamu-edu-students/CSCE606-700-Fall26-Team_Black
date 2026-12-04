@@ -4,6 +4,7 @@ class BugsController < ApplicationController
   before_action :set_bug, only: %i[show edit update]
 
   def index
+    @bugs = @project.bugs.order(created_at: :desc)
   end
   def show
     @bug = @project.bugs.find(params[:id])
@@ -44,13 +45,18 @@ class BugsController < ApplicationController
     end
 
     if @bug.update(attributes)
-      if status_requested
-        redirect_to project_bug_path(@project, @bug), alert: alert, notice: "Status changed."
-      elsif attributes.key?(:priority)
-        redirect_to project_bug_path(@project, @bug), notice: "Priority changed."
-      else
-        redirect_to project_bug_path(@project, @bug), alert: alert, notice: "Bug updated."
-      end
+      notice =
+        if @bug.saved_change_to_status?
+          "Status changed."
+        elsif @bug.saved_change_to_priority?
+          "Priority changed."
+        elsif alert
+          nil
+        else
+          "Bug updated."
+        end
+
+      redirect_to project_bug_path(@project, @bug), notice:, alert:
     else
       render :edit, status: :unprocessable_entity
     end

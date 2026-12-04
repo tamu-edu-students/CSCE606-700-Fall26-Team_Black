@@ -1,12 +1,29 @@
 require "rails_helper"
 
 RSpec.describe Bug do
-  it "exposes supported status options" do
-    expect(Bug.status_options).to eq([
-      [ "Open", "open" ],
-      [ "In_progress", "in_progress" ],
-      [ "Closed", "closed" ]
-    ])
+  describe ".priority_options" do
+    it "formats priorities for the bug form" do
+      expect(described_class.priority_options).to eq(
+        [
+          [ "Low", "low" ],
+          [ "Medium", "medium" ],
+          [ "High", "high" ],
+          [ "Urgent", "urgent" ]
+        ]
+      )
+    end
+  end
+
+  describe ".status_options" do
+    it "formats statuses for the bug form" do
+      expect(described_class.status_options).to eq(
+        [
+          [ "Open", "open" ],
+          [ "In progress", "in_progress" ],
+          [ "Closed", "closed" ]
+        ]
+      )
+    end
   end
 
   it "does not allow status authorization without a user" do
