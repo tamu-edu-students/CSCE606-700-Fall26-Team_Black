@@ -18,7 +18,7 @@ Rails.application.routes.draw do
     resources :bugs
   end
 
-  resources :bugs do
+  resources :bugs, only: [] do
     resources :comments, only: [:create]
   end
 

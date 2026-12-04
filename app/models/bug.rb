@@ -8,8 +8,8 @@ class Bug < ApplicationRecord
     attribute :priority, default: "low"
     attribute :status, default: "open"
 
-    PRIORITY = %w[low medium high urgent].freeze
-    STATUS =%w[open in_progress closed].freeze
+    PRIORITY = %w[routine low medium high urgent].freeze
+    STATUS = %w[open in_progress closed].freeze
 
     def self.priority_options
         PRIORITY.map { |p| [ p.capitalize, p ] }

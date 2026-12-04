@@ -1,2 +1,16 @@
-<h1>Bugs#index</h1>
-<p>Find me in app/views/bugs/index.html.erb</p>
+<h1>Bugs in <%= @project.name %></h1>
+<%= link_to "New bug", new_project_bug_path(@project) %>
+
+<% if @bugs.any? %>
+  <ul>
+    <% @bugs.each do |bug| %>
+      <li>
+        <%= link_to bug.title, project_bug_path(@project, bug) %>
+        <%= status_badge(bug) %>
+        <%= priority_badge(bug) %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No bugs have been submitted.</p>
+<% end %>

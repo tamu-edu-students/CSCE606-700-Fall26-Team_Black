@@ -15,7 +15,7 @@ RSpec.describe "Comments", type: :request do
       comment = Comment.last
       expect(comment.bug).to eq(bug)
       expect(comment.user).to eq(user)
-      expect(response).to redirect_to(bug_path(bug))
+      expect(response).to redirect_to(project_bug_path(bug.project, bug))
     end
 
     it "does not create a blank comment" do
@@ -23,7 +23,7 @@ RSpec.describe "Comments", type: :request do
         post bug_comments_path(bug), params: { comment: { comment: "" } }
       }.not_to change(Comment, :count)
 
-      expect(response).to redirect_to(bug_path(bug))
+      expect(response).to redirect_to(project_bug_path(bug.project, bug))
     end
 
     it "does not create a whitespace-only comment" do
@@ -31,7 +31,7 @@ RSpec.describe "Comments", type: :request do
         post bug_comments_path(bug), params: { comment: { comment: "   " } }
       }.not_to change(Comment, :count)
 
-      expect(response).to redirect_to(bug_path(bug))
+      expect(response).to redirect_to(project_bug_path(bug.project, bug))
     end
   end
 end
