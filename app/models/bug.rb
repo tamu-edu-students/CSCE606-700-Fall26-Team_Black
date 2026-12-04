@@ -16,6 +16,6 @@ class Bug < ApplicationRecord
     end
 
     def self.status_options
-        STATUS.map { |s| [ s.capitalize, s ] }
+        STATUS.map { |s| [ s.humanize, s ] }
     end
 end
