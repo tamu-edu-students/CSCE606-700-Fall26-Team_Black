@@ -17,7 +17,7 @@ RSpec.describe "bugs/index.html.erb", type: :view do
     project = create(:project, name: "Website")
     bug = create(:bug, title: "Broken login", project:)
     assign(:project, project)
-    assign(:bugs, [bug])
+    assign(:bugs, [ bug ])
 
     render
 
