@@ -1,4 +1,6 @@
 <h1><%= @bug.title %></h1>
+<% if notice %><div><%= notice %></div><% end %>
+<% if alert %><div><%= alert %></div><% end %>
 <div class="flex-container">
     <%= status_badge(@bug) %>
     <%= priority_badge(@bug) %>
@@ -9,7 +11,16 @@
     <h3>Replication steps</h4>
     <p><%= @bug.replication %></p>
 </div>
+<% if @bug.editable_by?(current_user) %>
 <%= link_to "Edit", edit_project_bug_path(@project, @bug), class: "btn" %>
+<% end %>
+<% if @bug.status_change_allowed_by?(current_user) %>
+<%= form_with model: [ @project, @bug ], method: :patch do |form| %>
+  <%= form.label :status %>
+  <%= form.select :status, Bug.status_options %>
+  <%= form.submit "Change status" %>
+<% end %>
+<% end %>
 <section id="comments">
   <h2>Comments (<%= @comments.size %>)</h2>
   <% if @comments.any? %>

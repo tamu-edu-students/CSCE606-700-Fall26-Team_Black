@@ -13,5 +13,5 @@ Feature: Editing bugs
 
   Scenario: Changing a bugs priority
     Given I am an "admin" on a project named "Project"
-    When I change the priority of the bug "New Bug" from "urgent" to "routine"
+    When I change the priority of the bug "New Bug" from "urgent" to "high"
     Then I should see "Priority changed."
