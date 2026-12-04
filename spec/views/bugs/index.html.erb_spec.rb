@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe "bugs/index.html.erb", type: :view do
   it "shows the project name and an empty state when there are no bugs" do

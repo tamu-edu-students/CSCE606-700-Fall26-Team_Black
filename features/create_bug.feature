@@ -13,6 +13,12 @@ Feature: Creating projects
     Then I should see "Bug created."
     And I should see "New Bug"
 
+  Scenario: Viewing the bugs in a project
+    Given a bug titled "Visible bug" exists
+    When I visit the bug list for its project
+    Then I should see "Bugs in Project"
+    And I should see "Visible bug"
+
   Scenario: Creating a bug without a name
     Given I am an "developer" on a project named "Project"
     When I visit the project "Project"
