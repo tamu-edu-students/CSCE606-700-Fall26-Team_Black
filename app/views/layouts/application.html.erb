@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title><%= content_for(:title) || "Ra1d" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -28,7 +28,7 @@
       <nav>
         <div class="title"> R@1D </div>
         <details>
-          <summary>
+          <summary aria-label="Account menu">
             <span>👤</span>
           </summary>
           <div class="profile_button">
@@ -66,7 +66,7 @@
     transform: translateX(-50%);
     font-size: 32px;
     font-weight: bold;
-    color: red;
+    color: var(--primary);
   }
 
   details {
@@ -108,8 +108,8 @@
     border-radius: 2px;
     padding: 2px 0; 
     text-decoration: none; 
-    color: var(--primary);
-    background-color: var(--secondary);
+    color: #000;
+    background-color: #C8C8C8;
   }
 
   div.edit_profile a:hover {
@@ -126,9 +126,10 @@
   button.sign_out_btn {
     width: 80px;
     height: 22px;
-    background-color: var(--secondary);
+    background-color: #C8C8C8;
     border: 1px solid var(--primary);
     border-radius: 2px;
+    color: #000;
   }
 
   button.sign_out_btn:hover {

@@ -12,19 +12,21 @@
     color-scheme: light dark;
 
     --primary: light-dark(#000, #FFF);
-    --secondary: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.55));
+    --secondary: light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.55));
     --accent: light-dark(#500000, #A24857);
     --background: light-dark(#FFF, #000);
-    --destructive:grey;
+    --destructive: #5F5F5F;
 
     --good: light-dark(#006400, #32CD32);
-    --ok: light-dark(#FF8C00, #FF8C00);
-    --bad: light-dark(#8B0000, #DC143C);
+    --ok: light-dark(#9A4D00, #FF8C00);
+    --bad: light-dark(#8B0000, #FF4D6D);
     --fubar: light-dark(#8B008B, #FF00FF);
 }
 
 body {
   font-family: system-ui, sans-serif;
+  background-color: var(--background);
+  color: var(--primary);
 }
 
 textarea {
