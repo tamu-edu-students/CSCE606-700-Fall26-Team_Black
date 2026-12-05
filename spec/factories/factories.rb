@@ -24,6 +24,8 @@ FactoryBot.define do
 
   factory :bug do
     title { "Something is broken" }
+    description { "The feature does not work as expected." }
+    replication { "Open the feature and reproduce the issue." }
     status { "open" }
     priority { "low" }
     project

@@ -89,15 +89,15 @@ Rails.application.configure do
   # ===========================================================
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {
-    address:              'smtp.sendgrid.net',
+    address:              "smtp.sendgrid.net",
     port:                 587,
-    domain:               'ra1d-c0f2cca20852.herokuapp.com',
-    user_name:            'apikey',
-    password:             ENV['SENDGRID_API_KEY'], # Set this in Heroku config
-    authentication:       'plain',
+    domain:               "ra1d-c0f2cca20852.herokuapp.com",
+    user_name:            "apikey",
+    password:             ENV["SENDGRID_API_KEY"], # Set this in Heroku config
+    authentication:       "plain",
     enable_starttls_auto: true
   }
-  config.action_mailer.default_url_options = { host: 'ra1d-c0f2cca20852.herokuapp.com' }
+  config.action_mailer.default_url_options = { host: "ra1d-c0f2cca20852.herokuapp.com" }
   # ==============================================================
 
 

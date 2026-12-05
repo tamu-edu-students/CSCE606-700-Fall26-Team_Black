@@ -9,25 +9,37 @@
         </ul>
     </div>
 <% end %>
-    <div>
-        <%= form.label :title %>
+    <div class="field">
+        <%= form.label :title, "Title" %>
         <br>
         <%= form.text_area :title, rows: 1, placeholder: "Bug title...", required: true %>
     </div>
-    <div>
+    <div class="field">
         <%= form.label :description %>
         <br>
         <%= form.text_area :description, rows: 4, placeholder: "Type your description here...", required: true %>
     </div>
-    <div>
+    <div class="field">
         <%= form.label :replication %>
         <br>
         <%= form.text_area :replication, rows: 8, placeholder: "Steps to reproduce here...", required: true %>
     </div>
-    <div>
+    <div class="field">
         <%= form.label :priority %>
-        <%= form.select :priority, Bug.priority_options %>
+        <%= form.select :priority, Bug.priority_options, { include_blank: true } %>
     </div>
-    <%= form.submit "Save Bug", class: 'btn'%>
+    <div class="field">
+        <%= form.label :status %>
+        <%= form.select :status, Bug.status_options, { include_blank: true } %>
+    </div>
+    <%= form.submit bug.persisted? ? "Update bug" : "Create bug", class: 'btn' %>
     <%= link_to "Cancel", bug.persisted? ? project_bug_path(project, bug) : project_path(project), class: 'btn-destroy' %>
 <% end %>
+
+<style>
+    div.page { margin: 10px; }
+    div.page h1 { text-align: center; }
+    div.form { max-width: 600px; margin: 0 auto; border: 1px solid var(--primary); padding: 10px 15px; }
+    div.field { margin-bottom: 10px; }
+    div.error-messages { color: var(--bad); }
+</style>

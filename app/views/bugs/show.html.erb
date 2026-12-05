@@ -1,13 +1,62 @@
-<h1><%= @bug.title %></h1>
-<div class="flex-container">
-    <%= status_badge(@bug) %>
-    <%= priority_badge(@bug) %>
+<div class="page">
+    <h1><%= @bug.title %></h1>
+
+    <% if notice %><div><%= notice %></div><% end %>
+    <% if alert %><div><%= alert %></div><% end %>
+
+    <div class="flex-container">
+        <%= status_badge(@bug) %>
+        <%= priority_badge(@bug) %>
+    </div>
+
+    <div class="card">
+        <h2><%= @bug.description %></h2>
+        <hr>
+        <h3>Replication steps</h3>
+        <p><%= @bug.replication %></p>
+    </div>
+
+    <div class="flex-container actions">
+        <% if @bug.editable_by?(current_user) %>
+            <%= link_to "Edit", edit_project_bug_path(@project, @bug), class: "btn" %>
+        <% end %>
+        <% if @bug.status_change_allowed_by?(current_user) %>
+            <%= form_with model: [ @project, @bug ], method: :patch do |form| %>
+                <%= form.label :status %>
+                <%= form.select :status, Bug.status_options %>
+                <%= form.submit "Change status", class: "btn" %>
+            <% end %>
+        <% end %>
+    </div>
+
+    <section id="comments">
+        <h2>Comments (<%= @comments.size %>)</h2>
+        <% if @comments.any? %>
+            <%= render partial: "comments/comment", collection: @comments %>
+        <% else %>
+            <p>No comments yet.</p>
+        <% end %>
+    </section>
+
+    <%= form_with(model: [ @bug, Comment.new ], local: true, class: "comment-form") do |f| %>
+        <div class="field">
+            <%= f.label :comment, "Add a comment" %>
+            <%= f.text_area :comment, rows: 3 %>
+        </div>
+        <%= f.submit "Post Comment", class: "btn" %>
+    <% end %>
+
+    <%= link_to "Back", @bug.project, class: "btn-destroy" %>
 </div>
-<div>
-    <h2><%= @bug.description %></h3>
-    <hr>
-    <h3>Replication steps</h4>
-    <p><%= @bug.replication %></p>
-</div>
-<%= link_to "Edit", edit_project_bug_path(@project, @bug), class: "btn" %>
-<%= link_to "Back", @bug.project , class: "btn-destroy"%>
+
+<style>
+    div.page { max-width: 800px; margin: 10px auto; padding: 0 10px; }
+    div.page h1 { text-align: center; }
+    div.flex-container { align-items: center; flex-wrap: wrap; }
+    div.card { border: 1px solid var(--secondary); border-radius: 5px; padding: 10px 15px; margin: 15px 0; }
+    div.card p { white-space: pre-wrap; }
+    div.actions, form.comment-form { margin: 15px 0; }
+    div.comment { border-left: 3px solid var(--accent); padding: 5px 12px; margin-bottom: 10px; }
+    div.comment time { color: var(--secondary); font-size: 0.9em; }
+    div.comment p { margin: 5px 0 0; white-space: pre-wrap; }
+</style>
