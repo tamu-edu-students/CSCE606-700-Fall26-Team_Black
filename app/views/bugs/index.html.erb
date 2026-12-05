@@ -1,16 +1,25 @@
-<h1>Bugs in <%= @project.name %></h1>
-<%= link_to "New bug", new_project_bug_path(@project) %>
-
-<% if @bugs.any? %>
-  <ul>
-    <% @bugs.each do |bug| %>
-      <li>
-        <%= link_to bug.title, project_bug_path(@project, bug) %>
-        <%= status_badge(bug) %>
-        <%= priority_badge(bug) %>
-      </li>
+<div class="page">
+    <div class="space-row">
+        <h1>Bugs in <%= @project.name %></h1>
+        <%= link_to "New bug", new_project_bug_path(@project), class: "btn" %>
+    </div>
+    <hr>
+    <% if @bugs.any? %>
+        <% @bugs.each do |bug| %>
+            <div class="flex-container bug-row">
+                <%= link_to bug.title, project_bug_path(@project, bug), class: "link" %>
+                <%= status_badge(bug) %>
+                <%= priority_badge(bug) %>
+            </div>
+            <hr>
+        <% end %>
+    <% else %>
+        <p>No bugs have been submitted.</p>
     <% end %>
-  </ul>
-<% else %>
-  <p>No bugs have been submitted.</p>
-<% end %>
+    <%= link_to "Back", project_path(@project), class: "btn-destroy" %>
+</div>
+
+<style>
+    div.page { max-width: 800px; margin: 10px auto; padding: 0 10px; }
+    div.bug-row { align-items: center; }
+</style>

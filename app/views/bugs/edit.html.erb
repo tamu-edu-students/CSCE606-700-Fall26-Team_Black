@@ -1,11 +1,8 @@
 <% content_for :title, "Editing bug" %>
 
-<h1>Editing bug</h1>
-
-<%= render "form", project: @project, bug: @bug %>
-
-<br>
-
-<div>
-  
+<div class="page">
+    <h1>Editing bug</h1>
+    <div class="form">
+        <%= render "form", project: @project, bug: @bug %>
+    </div>
 </div>
