@@ -22,7 +22,7 @@
                 <% if @project.manageable_by?(current_user) && membership.user_id != @project.owner_id %>
                     <%= form_with url: project_membership_path(@project, membership), method: :patch do |form| %>
                         <%= form.select :role, Membership::ROLES, { selected: membership.role }, id: dom_id(membership, :role), "aria-label": "Role for #{membership.user.name || membership.user.email}"  %>
-                        <%= form.submit "Update role", class: "link" %>
+                        <%= form.submit "Update role", class: "btn" %>
                     <% end %>
                 <% end %>
                 <% if membership.user_id == current_user.id && !@project.deletable_by?(current_user) %>
