@@ -36,7 +36,7 @@
                 <div class="flex-container">
                     <%= form.email_field :email, placeholder: "Email", required: true, "aria-label": "New member email"  %>
                     <%= form.select :role, Membership::ROLES, {}, "aria-label": "New member role" %>
-                    <%= form.submit "Add member" %>
+                    <%= form.submit "Add member", class: "btn" %>
                 </div>
             <% end %>
         <% end %>
