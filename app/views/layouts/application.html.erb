@@ -33,10 +33,10 @@
           </summary>
           <div class="profile_button">
             <div class="edit_profile">
-              <%= link_to "Edit Profile", edit_user_registration_path %>
+              <%= link_to "Edit Profile", edit_user_registration_path, class: "btn-destroy" %>
             </div>
             <div class="sign_out">
-              <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "sign_out_btn" %>
+              <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "btn-destroy" %>
             </div>
           </div>
         </details>
@@ -98,22 +98,12 @@
     border-radius: 4px; 
   }
 
-  div.edit_profile a {
+  div.edit_profile a{
     display: block; 
     width: 80px;
     justify-self: center;
     text-align: center;
     margin: 5px;
-    border: 1px solid var(--primary);
-    border-radius: 2px;
-    padding: 2px 0; 
-    text-decoration: none; 
-    color: #000;
-    background-color: #C8C8C8;
-  }
-
-  div.edit_profile a:hover {
-    background-color: rgb(225, 225, 225);
   }
 
   div.sign_out {
@@ -126,10 +116,10 @@
   button.sign_out_btn {
     width: 80px;
     height: 22px;
-    background-color: #C8C8C8;
+    /*background-color: #C8C8C8;
     border: 1px solid var(--primary);
     border-radius: 2px;
-    color: #000;
+    color: #000;*/
   }
 
   button.sign_out_btn:hover {
