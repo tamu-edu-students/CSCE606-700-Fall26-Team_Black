@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title><%= content_for(:title) || "Ra1d" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,27 +20,28 @@
   </head>
 
   <body>
-  <!-- =========================
+    <!-- =========================
          START NAVBAR WITH USER ICON 
          Place ABOVE yield so it appears on all pages 
          ========================= -->
-    <nav>
-      <% if user_signed_in? %>
+    <% if user_signed_in? %>
+      <nav>
+        <div class="title"> R@1D </div>
         <details>
-          <summary>
+          <summary aria-label="Account menu">
             <span>👤</span>
           </summary>
           <div class="profile_button">
             <div class="edit_profile">
-              <%= link_to "Edit Profile", edit_user_registration_path %>
+              <%= link_to "Edit Profile", edit_user_registration_path, class: "btn-destroy" %>
             </div>
             <div class="sign_out">
-              <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "sign_out_btn" %>
+              <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "btn-destroy" %>
             </div>
           </div>
         </details>
-      <% end %>
-    </nav>
+      </nav>
+    <% end %>
     <!-- =========================
          END NAVBAR 
          ========================= -->
@@ -54,9 +55,18 @@
     display: flex; 
     align-items: center; 
     justify-content: flex-end; 
-    background: #f8f9fa;
+    background: gray;
     padding: 0 24px; 
     box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  div.title {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary);
   }
 
   details {
@@ -83,38 +93,33 @@
     min-width: 160px; 
     z-index: 100;
     font-size: 14px;
-    background: white; 
-    border: 1px solid #ccc; 
+    background: var(--background); 
+    border: 1px solid var(--primary); 
     border-radius: 4px; 
   }
 
-  div.edit_profile a {
+  div.edit_profile a{
     display: block; 
     width: 80px;
     justify-self: center;
     text-align: center;
     margin: 5px;
-    border: 1px solid rgb(100, 100, 100);
-    border-radius: 2px;
-    padding: 2px 0; 
-    text-decoration: none; 
-    color: #333;
-    background-color: rgb(245, 245, 245);
-  }
-
-  div.edit_profile a:hover {
-    background-color: rgb(225, 225, 225);
   }
 
   div.sign_out {
     width: 100%;
     text-align: center; 
     margin-bottom: 5px;
-    color: #333;  
+    color: var(--primary); 
   }
 
   button.sign_out_btn {
     width: 80px;
+    height: 22px;
+    /*background-color: #C8C8C8;
+    border: 1px solid var(--primary);
+    border-radius: 2px;
+    color: #000;*/
   }
 
   button.sign_out_btn:hover {

@@ -6,4 +6,8 @@ module BugsHelper
     def status_badge(bug)
         tag.span bug.status.humanize, class: "badge status-#{bug.status}"
     end
+
+    def plain_priority_bage(bug)
+        tag.span bug.priority.humanize, class: "badge"
+    end
 end

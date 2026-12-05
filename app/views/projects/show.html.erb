@@ -1,58 +1,87 @@
-<h1><%= @project.name %></h1>
-<% if notice %><div><%= notice %></div><% end %>
-<% if alert %><div><%= alert %></div><% end %>
-<div class="flex-container">
-    <% if @project.manageable_by?(current_user) %>
-    <%= link_to "Rename", edit_project_path(@project) %>
-    <% end %>
-    <% if @project.deletable_by?(current_user) %>
-    <%= button_to "Delete project", @project, method: :delete,
-          form: { data: { turbo_confirm: "Delete #{@project.name} and all of its bugs? This can't be undone." } } %>
-    <% end %>
-</div>
-<div>
-    <h2>Members</h2>
-    <% @project.memberships.includes(:user).each do |membership| %>
-    <div class="flex-container" id="<%= dom_id(membership) %>">
-        <div><%= membership.user.name || membership.user.email %></div>
-        <div><%= membership.role %></div>
-        <% if @project.manageable_by?(current_user) && membership.user_id != @project.owner_id %>
-        <%= form_with url: project_membership_path(@project, membership), method: :patch do |form| %>
-            <%= form.select :role, Membership::ROLES, { selected: membership.role }, id: dom_id(membership, :role) %>
-            <%= form.submit "Update role" %>
-        <% end %>
-        <% end %>
-        <% if membership.user_id == current_user.id && !@project.deletable_by?(current_user) %>
-        <%= button_to "Leave project", project_membership_path(@project, membership), method: :delete,
-              form: { data: { turbo_confirm: "Leave #{@project.name}?" } } %>
+<div class="page">
+    <div class="flex-container">
+        <h1><%= @project.name %></h1>
+        <% if @project.manageable_by?(current_user) %>
+        <h2>
+            <%= link_to edit_project_path(@project), title: "Edit", aria: { label: "Edit" }, class: "link" do %>
+                &#9998;
+            <% end %>
+        </h2>
         <% end %>
     </div>
-    <% end %>
-    <% if @project.manageable_by?(current_user) %>
-    <%= form_with url: project_memberships_path(@project) do |form| %>
-        <div class="flex-container">
-            <%= form.email_field :email, placeholder: "Email", required: true %>
-            <%= form.select :role, Membership::ROLES %>
-            <%= form.submit "Add member" %>
-        </div>
-    <% end %>
-    <% end %>
-</div>
-<div>
-    <h2>Bugs</h2>
-    <%= link_to "New bug", new_project_bug_path(@project) %>
-    <% @project.bugs.each do |bug| %>
+    <% if notice %><div><%= notice %></div><% end %>
+    <% if alert %><div><%= alert %></div><% end %>
+
     <div>
-        <h3><%= link_to bug.title, project_bug_path(@project, bug) %></h3>
-        <div class="flex-container">
-            <div>Status: <%= status_badge(bug) %></div>
-            <div>Priority: <%= priority_badge(bug) %></div>
-        </div>
-        <div>submitted by <%= bug.user.name %> <%= distance_of_time_in_words(bug.created_at, Time.now) %> ago</div>
+        <h2>Members</h2>
+
+        <% @project.memberships.includes(:user).each do |membership| %>
+            <div class="flex-container" id="<%= dom_id(membership) %>">
+                <div><%= membership.user.name || membership.user.email %></div>
+                <div><%= membership.role %></div>
+                <% if @project.manageable_by?(current_user) && membership.user_id != @project.owner_id %>
+                    <%= form_with url: project_membership_path(@project, membership), method: :patch do |form| %>
+                        <%= form.select :role, Membership::ROLES, { selected: membership.role }, id: dom_id(membership, :role), "aria-label": "Role for #{membership.user.name || membership.user.email}"  %>
+                        <%= form.submit "Update role" %>
+                    <% end %>
+                <% end %>
+                <% if membership.user_id == current_user.id && !@project.deletable_by?(current_user) %>
+                    <%= button_to "Leave project", project_membership_path(@project, membership), method: :delete,
+                    form: { data: { turbo_confirm: "Leave #{@project.name}?" } } %>
+                <% end %>
+            </div>
+        <% end %>
+        <% if @project.manageable_by?(current_user) %>
+            <%= form_with url: project_memberships_path(@project) do |form| %>
+                <div class="flex-container">
+                    <%= form.email_field :email, placeholder: "Email", required: true, "aria-label": "New member email"  %>
+                    <%= form.select :role, Membership::ROLES, {}, "aria-label": "New member role" %>
+                    <%= form.submit "Add member", class: "btn" %>
+                </div>
+            <% end %>
+        <% end %>
     </div>
-    <% end %>
-    <% if @project.bugs.empty? %>
-    <div>No bugs have been submitted</div>
-    <% end %>
+
+    <div>
+        <div class="space-row">
+            <h2>Bugs</h2>
+            <%= link_to "New bug", new_project_bug_path(@project), class: "btn" %>
+        </div>
+        <hr>
+        <% @project.bugs.each do |bug| %>
+            <div>
+                <h3><%= link_to bug.title, project_bug_path(@project, bug), class: "link" %> <%= priority_badge(bug) %></h3>
+                <div>submitted by <%= bug.user.name %> <%= distance_of_time_in_words(bug.created_at, Time.now) %> ago</div>
+                <hr>
+            </div>
+        <% end %>
+        <% if @project.bugs.empty? %>
+            <div>No bugs have been submitted</div>
+        <% end %>
+    </div>
+
+    <div class="space-row">
+        <%= link_to "Back", authenticated_root_path, class: "btn-destroy" %>
+        <% if @project.deletable_by?(current_user) %>
+            <%= button_to "Delete project", @project, method: :delete,
+            form: { data: { turbo_confirm: "Delete #{@project.name} and all of its bugs? This can't be undone." } }, class: "btn-destroy" %>
+        <% end %>
+    </div>
 </div>
-<%= link_to "Back", authenticated_root_path %>
+
+<style>
+    div.page {
+        margin: 10px;
+    }
+    h1 {
+        text-align: center;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    div.flex-container {
+        justify-content: center;
+    }
+</style>

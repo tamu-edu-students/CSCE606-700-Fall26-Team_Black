@@ -11,11 +11,11 @@
       </div>
 
       <div class="actions">
-        <%= f.submit "Send me password reset instructions" %>
+        <%= f.submit "Send me password reset instructions", class: "btn" %>
       </div>
     <% end %>
 
-    <%= link_to "Login/Sign Up", new_session_path(resource_name) %>
+    <%= link_to "Login/Sign Up", new_session_path(resource_name), class: "link" %>
   </div>
 </div>
 
@@ -27,7 +27,7 @@
   }
 
   div.form {
-    border: 1px solid black;
+    border: 1px solid var(--primary);
     padding: 0 10px;
     padding-bottom: 10px;
   }
