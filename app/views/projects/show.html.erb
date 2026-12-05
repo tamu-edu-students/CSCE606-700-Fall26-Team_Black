@@ -10,7 +10,7 @@
         <% end %>
         <% if @project.deletable_by?(current_user) %>
             <%= button_to "Delete project", @project, method: :delete,
-            form: { data: { turbo_confirm: "Delete #{@project.name} and all of its bugs? This can't be undone." } } %>
+            form: { data: { turbo_confirm: "Delete #{@project.name} and all of its bugs? This can't be undone." } }, class: "btn-destroy" %>
         <% end %>
     </div>
 
