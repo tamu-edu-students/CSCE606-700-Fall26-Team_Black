@@ -16,5 +16,7 @@ Rails.application.routes.draw do
     resources :memberships, only: [ :create, :update, :destroy ]
     resources :bugs
   end
-
+  resources :bugs, only: [] do
+    resources :comments, only: [ :create ]
+  end
 end

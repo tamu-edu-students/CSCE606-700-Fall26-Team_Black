@@ -16,6 +16,24 @@ Feature: Creating projects
     And I go to my dashboard
     Then I should see "Bug Tracker"
 
+  Scenario: My projects page lists projects I belong to
+    Given I own a project named "Owned"
+    And I am a "developer" on a project named "Shared"
+    And a project named "Private" belongs to another user
+    When I visit my projects page
+    Then I should see "Owned"
+    And I should see "Shared"
+    And I should not see "Private"
+
+  Scenario: My projects page shows an empty state
+    When I visit my projects page
+    Then I should see "No projects yet."
+
+  Scenario: A user cannot view a project they do not belong to
+    Given a project named "Private" belongs to another user
+    When I visit the project "Private"
+    Then I should see "The page you were looking for doesn't exist."
+
   Scenario: Creating a project without a name
     When I create a project named ""
     Then I should see "Name can't be blank"

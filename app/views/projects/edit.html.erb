@@ -1,12 +1,27 @@
-<h1>Rename Project</h1>
-<%= form_with model: @project do |form| %>
-    <% @project.errors.full_messages.each do |message| %>
-    <div><%= message %></div>
-    <% end %>
-    <div>
-        <%= form.label :name %>
-        <%= form.text_field :name %>
+<div class="page">
+    <h1>Rename Project</h1>
+
+    <div class="form">
+        <%= form_with model: @project do |form| %>
+            <% @project.errors.full_messages.each do |message| %>
+                <div><%= message %></div>
+            <% end %>
+            <div class="name">
+                <%= form.label :name %>
+                <%= form.text_field :name %>
+            </div>
+            <div class="submit">
+                <%= form.submit "Save", class: "btn" %>
+            </div>
+        <% end %>
     </div>
-    <%= form.submit "Save" %>
-<% end %>
-<%= link_to "Back", @project %>
+
+    <%= link_to "Back", @project, class: "btn-destroy" %>
+</div>
+
+<style>
+    div.page { text-align: center; justify-items: center; }
+    div.form { margin-bottom: 10px; border: 1px solid var(--primary); padding: 5px 10px; }
+    div.name { display: grid; gap: 5px; }
+    div.submit { margin: 10px; }
+</style>

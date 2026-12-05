@@ -13,4 +13,10 @@ class Project < ApplicationRecord
   def deletable_by?(user)
     owner_id == user.id
   end
+
+  def status_change_allowed_by?(user)
+    return false unless user
+
+    owner_id == user.id || memberships.exists?(user: user, role: "manager")
+  end
 end
