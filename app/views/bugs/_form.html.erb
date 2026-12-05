@@ -10,7 +10,7 @@
     </div>
 <% end %>
     <div>
-        <%= form.label :title %>
+        <%= form.label :title, "Title" %>
         <br>
         <%= form.text_area :title, rows: 1, placeholder: "Bug title...", required: true %>
     </div>
@@ -26,8 +26,12 @@
     </div>
     <div>
         <%= form.label :priority %>
-        <%= form.select :priority, Bug.priority_options %>
+        <%= form.select :priority, Bug.priority_options, { include_blank: true } %>
     </div>
-    <%= form.submit "Save Bug", class: 'btn'%>
+    <div>
+        <%= form.label :status %>
+        <%= form.select :status, Bug.status_options, { include_blank: true } %>
+    </div>
+    <%= form.submit bug.persisted? ? "Update bug" : "Create bug", class: 'btn' %>
     <%= link_to "Cancel", bug.persisted? ? project_bug_path(project, bug) : project_path(project), class: 'btn-destroy' %>
 <% end %>

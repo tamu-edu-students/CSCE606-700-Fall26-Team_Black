@@ -2,6 +2,10 @@ Given("I own a project named {string}") do |name|
   create(:project, name:, owner: @user)
 end
 
+Given("a project named {string} belongs to another user") do |name|
+  create(:project, name:)
+end
+
 Given("I am a(n) {string} on a project named {string}") do |role, name|
   create(:membership, project: create(:project, name:), user: @user, role:)
 end
@@ -19,6 +23,10 @@ end
 
 When("I go to my dashboard") do
   visit "/"
+end
+
+When("I visit my projects page") do
+  visit projects_path
 end
 
 When("I visit the project {string}") do |name|
