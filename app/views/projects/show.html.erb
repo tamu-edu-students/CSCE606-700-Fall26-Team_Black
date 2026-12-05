@@ -1,18 +1,16 @@
 <div class="page">
-    <h1><%= @project.name %></h1>
-
-    <% if notice %><div><%= notice %></div><% end %>
-    <% if alert %><div><%= alert %></div><% end %>
-
     <div class="flex-container">
+        <h1><%= @project.name %></h1>
         <% if @project.manageable_by?(current_user) %>
-            <%= link_to "Rename", edit_project_path(@project) %>
-        <% end %>
-        <% if @project.deletable_by?(current_user) %>
-            <%= button_to "Delete project", @project, method: :delete,
-            form: { data: { turbo_confirm: "Delete #{@project.name} and all of its bugs? This can't be undone." } }, class: "btn-destroy" %>
+        <h2>
+            <%= link_to edit_project_path(@project), title: "Edit", aria: { label: "Edit" }, class: "link" do %>
+                &#9998;
+            <% end %>
+        </h2>
         <% end %>
     </div>
+    <% if notice %><div><%= notice %></div><% end %>
+    <% if alert %><div><%= alert %></div><% end %>
 
     <div>
         <h2>Members</h2>
@@ -62,8 +60,12 @@
         <% end %>
     </div>
 
-    <div>
+    <div class="space-row">
         <%= link_to "Back", authenticated_root_path, class: "btn-destroy" %>
+        <% if @project.deletable_by?(current_user) %>
+            <%= button_to "Delete project", @project, method: :delete,
+            form: { data: { turbo_confirm: "Delete #{@project.name} and all of its bugs? This can't be undone." } }, class: "btn-destroy" %>
+        <% end %>
     </div>
 </div>
 
