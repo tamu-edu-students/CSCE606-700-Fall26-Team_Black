@@ -1,3 +1,5 @@
+# User Story 4: As an administrator, I want to create a project and invite members with roles so that my team has a shared workspace.
+# User Story 4.3: As an project admin, I want to rename a project so that its name reflects what it is for.
 Feature: Renaming projects
   As a project admin
   I want to rename a project
@@ -20,4 +22,4 @@ Feature: Renaming projects
   Scenario: A developer cannot rename a project
     Given I am a "developer" on a project named "Shared"
     When I visit the project "Shared"
-    Then I should not see "Rename"
+    Then I should not see the "Edit" link

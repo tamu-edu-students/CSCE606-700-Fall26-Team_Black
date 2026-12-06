@@ -1,3 +1,4 @@
+# User Story 4: As an administrator, I want to create a project and invite members with roles so that my team has a shared workspace.
 Feature: Creating projects
   As a user
   I want to create a project
