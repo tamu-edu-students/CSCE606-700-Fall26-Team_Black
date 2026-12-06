@@ -35,7 +35,7 @@ end
 
 When("I rename the project {string} to {string}") do |old_name, new_name|
   step %(I visit the project "#{old_name}")
-  click_link "Rename"
+  click_link "Edit"
   fill_in "Name", with: new_name
   click_button "Save"
 end
@@ -89,6 +89,10 @@ end
 
 Then("I should not see the {string} button") do |label|
   expect(page).not_to have_button(label)
+end
+
+Then("I should not see the {string} link") do |label|
+  expect(page).not_to have_link(label)
 end
 
 Then("I should not see {string}") do |text|

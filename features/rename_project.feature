@@ -22,4 +22,4 @@ Feature: Renaming projects
   Scenario: A developer cannot rename a project
     Given I am a "developer" on a project named "Shared"
     When I visit the project "Shared"
-    Then I should not see "Rename"
+    Then I should not see the "Edit" link
