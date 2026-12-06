@@ -25,11 +25,11 @@
         <% end %>
 
         <div class="log_in_button">
-          <%= f.submit "Log in" %>
+          <%= f.submit "Log in", class: "btn" %>
         </div>
       <% end %>
 
-      <%= link_to "Forgot your password?", new_password_path(resource_name) %>
+      <%= link_to "Forgot your password?", new_password_path(resource_name), class: "link" %>
     </div>
   </div>
   <div class="right_col">
@@ -58,7 +58,7 @@
         </div>
 
         <div class="actions">
-          <%= f.submit "Sign up" %>
+          <%= f.submit "Sign up", class: "btn" %>
         </div>
       <% end %>
     </div>
@@ -83,9 +83,9 @@
   }
 
   div.two_col_container {
-    height: 86vh;
+    min-height: 86vh;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     justify-items: center;
     align-items: center;
     border: 1px solid var(--primary);

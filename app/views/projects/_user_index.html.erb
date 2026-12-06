@@ -5,7 +5,7 @@
 <div id="projects" class="projects">
     <% projects.each do |project| %>
         <div class="card">
-            <h3><%= link_to project.name, project %></h3>
+            <h3><%= link_to project.name, project, class: "link"%></h3>
             <div><%= project.owner.name %></div>
             <div class="flex-container">
                 <div><%= project.bugs.count %> bugs.</div>
@@ -27,7 +27,7 @@
     div.projects {
         width: 98vw;
         display: grid;
-        grid-template-columns: repeat(auto-fit, 24%);
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
         gap: 16px;
         justify-content: center;
         justify-items: center;

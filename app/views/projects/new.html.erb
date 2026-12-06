@@ -11,12 +11,13 @@
                 <%= form.text_field :name %>
             </div>
             <div class="submit">
-                <%= form.submit "Create project" %>
+                <%= form.submit "Create project", class: "btn" %>
             </div>
         <% end %>
     </div>
-
-    <%= link_to "Back", authenticated_root_path %>
+    <div class="link">
+        <%= link_to "Back", authenticated_root_path, class: "btn-destroy" %>
+    </div>
 </div>
 
 <style>
@@ -38,5 +39,9 @@
 
     div.submit {
         margin: 10px;
+    }
+
+    div.link {
+        margin-top: 20px;
     }
 </style>

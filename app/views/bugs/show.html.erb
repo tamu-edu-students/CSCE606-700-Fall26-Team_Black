@@ -43,7 +43,9 @@
             <%= f.label :comment, "Add a comment" %>
             <%= f.text_area :comment, rows: 3 %>
         </div>
-        <%= f.submit "Post Comment", class: "btn" %>
+        <div class="submit">
+            <%= f.submit "Post Comment", class: "btn" %>
+        </div>
     <% end %>
 
     <%= link_to "Back", @bug.project, class: "btn-destroy" %>
@@ -59,4 +61,7 @@
     div.comment { border-left: 3px solid var(--accent); padding: 5px 12px; margin-bottom: 10px; }
     div.comment time { color: var(--secondary); font-size: 0.9em; }
     div.comment p { margin: 5px 0 0; white-space: pre-wrap; }
+    div.submit {
+        margin-top: 2px;
+    }
 </style>
