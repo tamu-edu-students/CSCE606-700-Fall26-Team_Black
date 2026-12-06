@@ -15,13 +15,15 @@
             </div>
         <% end %>
     </div>
-
-    <%= link_to "Back", @project, class: "btn-destroy" %>
+    <div class="back">
+        <%= link_to "Back", @project, class: "btn-destroy" %>
+    </div>
 </div>
 
 <style>
     div.page { text-align: center; justify-items: center; }
     div.form { margin-bottom: 10px; border: 1px solid var(--primary); padding: 5px 10px; }
     div.name { display: grid; gap: 5px; }
-    div.submit { margin: 10px; }
+    div.submit { margin-top: 5px; }
+    div.back { margin-top: 15px; }
 </style>
