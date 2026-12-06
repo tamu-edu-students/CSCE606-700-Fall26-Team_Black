@@ -2,7 +2,7 @@
 Feature: Editing bugs
   As a user
   I want to edit a bug
-  So that it can accuritly reflect the current issue
+  So that it can accurately reflect the current issue
 
   Background:
     Given I am logged in
