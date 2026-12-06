@@ -1,3 +1,5 @@
+# User Story 4: As an administrator, I want to create a project and invite members with roles so that my team has a shared workspace.
+# User Story 4.1: As an administrator, I want to assign or change a project member's role so I can control what they have access to.
 Feature: Changing a member's role
   As a project admin
   I want to change a member's role

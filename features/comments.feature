@@ -1,3 +1,4 @@
+# User Story 5: As a team member, I want to discuss a bug in a comment thread and see its change history so that decisions are recorded.
 Feature: Bug comments
   As a user
   I want to comment on bugs

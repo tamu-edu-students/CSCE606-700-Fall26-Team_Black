@@ -1,3 +1,4 @@
+# User Story 1: As a new user, I want to sign up and sign in as a developer so that I can post and discuss bugs with my team.
 Feature: Authentication
   As a user
   I want to manage my account access

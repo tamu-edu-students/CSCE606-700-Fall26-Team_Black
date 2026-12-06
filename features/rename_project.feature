@@ -1,3 +1,5 @@
+# User Story 4: As an administrator, I want to create a project and invite members with roles so that my team has a shared workspace.
+# User Story 4.3: As an project admin, I want to rename a project so that its name reflects what it is for.
 Feature: Renaming projects
   As a project admin
   I want to rename a project

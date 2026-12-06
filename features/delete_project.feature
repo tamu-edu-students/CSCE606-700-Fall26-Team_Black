@@ -1,3 +1,5 @@
+# User Story 4: As an administrator, I want to create a project and invite members with roles so that my team has a shared workspace.
+# User Story 4.2: As the owner of a project, I want to be able to delete a project so that it doesn't clutter my dashboard.
 Feature: Deleting projects
   As a project owner
   I want to delete a project

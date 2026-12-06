@@ -1,3 +1,4 @@
+# User Story 3: As a developer, I want to move my assigned bug through allowed statuses so that the team sees progress.
 Feature: Editing bugs
   As a user
   I want to edit a bug
