@@ -17,6 +17,14 @@ RSpec.describe "Memberships" do
       expect(flash[:notice]).to eq("Kris added as developer.")
     end
 
+    it "finds the user regardless of email case and surrounding spaces" do
+      sign_in project.owner
+
+      expect {
+        post project_memberships_path(project), params: { email: "  #{new_member.email.upcase} ", role: "developer" }
+      }.to change(project.memberships, :count).by(1)
+    end
+
     it "rejects an email with no matching user" do
       sign_in project.owner
 

@@ -2,8 +2,8 @@ require "rails_helper"
 
 RSpec.describe "Comments", type: :request do
   describe "POST /bugs/:bug_id/comments" do
-    let(:user) { create(:user) }
     let(:bug) { create(:bug) }
+    let(:user) { create(:membership, project: bug.project).user }
 
     before { sign_in user }
 
@@ -32,6 +32,26 @@ RSpec.describe "Comments", type: :request do
       }.not_to change(Comment, :count)
 
       expect(response).to redirect_to(project_bug_path(bug.project, bug))
+    end
+
+    it "does not let a non-member comment" do
+      sign_in create(:user)
+
+      expect {
+        post bug_comments_path(bug), params: { comment: { comment: "Sneaky" } }
+      }.not_to change(Comment, :count)
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "redirects a signed-out user to sign in" do
+      sign_out user
+
+      expect {
+        post bug_comments_path(bug), params: { comment: { comment: "Anonymous" } }
+      }.not_to change(Comment, :count)
+
+      expect(response).to have_http_status(:redirect)
     end
   end
 end
