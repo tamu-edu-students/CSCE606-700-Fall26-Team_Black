@@ -93,42 +93,42 @@ for your end product.
         <td>As a new user, I want to sign up and sign in as a developer so that I can post and discuss bugs with my team.</td>
         <td class="center_text">Essential</td>
         <td class="center_text">Dragon</td>
-        <td class="center_text">In progress</td>
+        <td class="center_text">Complete</td>
       </tr>
       <tr>
         <td class="first_col center_text">2</td>
         <td >As a developer, I want to report a bug with a description, priority, type, and steps to replicate so that others can reproduce it.</td>
         <td class="center_text">Essential</td> 
         <td class="center_text first_col alert_color">Phoenix</td>
-        <td class="center_text">In progress</td>
+        <td class="center_text">Complete</td>
       </tr>
       <tr> 
         <td class="first_col center_text">3</td>
         <td>As a developer, I want to move my assigned bug through allowed statuses so that the team sees progress.</td>
         <td class="center_text">Essential</td> 
         <td class="center_text first_col alert_color">Dragon</td>
-        <td class="center_text">In progress</td>
+        <td class="center_text">Complete</td>
       </tr>
       <tr>
         <td class="first_col center_text">4</td>
         <td>As an administrator, I want to create a project and invite members with roles so that my team has a shared workspace.</td>
         <td class="center_text">Essential</td> 
         <td class="center_text">Phoenix</td>
-        <td class="center_text">In progress</td>
+        <td class="center_text">Complete</td>
       </tr>
       <tr> 
         <td class="first_col center_text">5</td>
         <td>As a team member, I want to discuss a bug in a comment thread and see its change history so that decisions are recorded.</td>
         <td class="center_text">Essential</td> 
         <td class="center_text first_col alert_color">Dragon</td>
-        <td class="center_text">In progress</td>
+        <td class="center_text">Complete</td>
       </tr>
       <tr>
       <td class="first_col center_text">6</td>
         <td>As a developer, I want a clear error when I submit a bug missing required fields so that reports are always actionable.</td>
         <td class="center_text">Error-Handling</td> 
         <td class="center_text first_col alert_color">Phoenix</td>
-        <td class="center_text">In progress</td>
+        <td class="center_text">Complete</td>
       </tr>
       <tr>
         <td class="first_col center_text">7</td>
