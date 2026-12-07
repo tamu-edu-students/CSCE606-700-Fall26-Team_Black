@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe "Bug status changes" do
   let(:project) { create(:project) }
-  let(:submitter) { create(:user) }
+  let(:submitter) { create(:membership, project:).user }
   let(:bug) do
     create(:bug, project:, user: submitter, status: "open",
                  description: "Details", replication: "Steps")

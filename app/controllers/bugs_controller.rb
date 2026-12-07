@@ -65,7 +65,8 @@ class BugsController < ApplicationController
   private
 
   def set_project
-    @project = Project.find(params[:project_id])
+    @project = current_user.projects.find_by(id: params[:project_id]) ||
+               current_user.owned_projects.find(params[:project_id])
   end
 
   def set_bug

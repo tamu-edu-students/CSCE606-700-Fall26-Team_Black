@@ -6,7 +6,7 @@ RSpec.describe BugsController, type: :controller do
   render_views
 
   let(:project) { create(:project) }
-  let(:user) { create(:user) }
+  let(:user) { create(:membership, project:).user }
 
   before do
     sign_in user

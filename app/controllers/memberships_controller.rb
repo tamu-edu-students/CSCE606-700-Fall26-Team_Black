@@ -5,7 +5,7 @@ class MembershipsController < ApplicationController
     project = Project.find(params[:project_id])
     raise ActiveRecord::RecordNotFound.new("project not found") unless project.manageable_by?(current_user)
 
-    user = User.find_by(email: params[:email])
+    user = User.find_by(email: params[:email].to_s.strip.downcase)
     membership = project.memberships.build(user: user, role: params[:role])
 
     if user && membership.save
