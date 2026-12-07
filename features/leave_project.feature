@@ -1,4 +1,4 @@
-# Additional User Story: As a project member, I want to leave a project I no longer work on so that it no longer clatters my dashboard.
+# Additional User Story: As a project member, I want to leave a project I no longer work on so that it no longer clutters my dashboard.
 Feature: Leaving a project
   As a project member
   I want to leave a project I no longer work on

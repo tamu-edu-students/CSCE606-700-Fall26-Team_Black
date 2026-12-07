@@ -1,6 +1,6 @@
 # User Story 2: As a developer, I want to report a bug with a description, priority, type, and steps to replicate so that others can reproduce it.
 # User Story 6: As a developer, I want a clear error when I submit a bug missing required fields so that reports are always actionable.
-Feature: Creating projects
+Feature: Creating bugs
   As a user
   I want to report a bug
   So that other people can track and work to fix it
